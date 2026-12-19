@@ -1,0 +1,37 @@
+---
+// Homepage → built to /index.html
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const archiveUrl = 'https://www.archive.surf/magazines/the-juice';
+
+// All issues, oldest first (volume, then issue number).
+const issues = (await getCollection('issues')).sort(
+  (a, b) => a.data.volume - b.data.volume || a.data.issue - b.data.issue,
+);
+---
+
+<Base>
+  <h1>The Juice!</h1>
+
+  <p>Northern California's Surf Magazine</p>
+
+  <p>"The Juice" was a surf magazine based in Santa Cruz, California that focused on the surf and skate culture of the region. The magazine covered surfing events, had interviews with surfers and artists, and features on local surf spots. It was founded in 1994 by Eric Mitchell and Matt O'Leary and produced 19 issues (semi-quarterly) until the year 2000.</p>
+
+  {/* The main call to action: send readers to the full scans */}
+  <p><a class="button" href={archiveUrl}>Read every issue on EOS Archive →</a></p>
+
+  <h2>The covers</h2>
+  <ul class="cover-grid">
+    {issues.map((issue) => (
+      <li>
+        <a href={`/issues/${issue.id}/`}>
+          <img src={issue.data.cover} alt={issue.data.coverAlt} loading="lazy" />
+          <span>{issue.data.period} {issue.data.year}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <p><a href={archiveUrl}>See the full collection on EOS Archive →</a></p>
+</Base>

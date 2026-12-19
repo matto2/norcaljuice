@@ -1,0 +1,63 @@
+---
+// One page per issue file → built to /issues/<file-name>/index.html
+// The [slug] in this file's name is filled in from the list below.
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+// At build time, Astro calls this to learn which pages to make:
+// one per file in src/content/issues/, with the file name as the slug.
+export async function getStaticPaths() {
+  const issues = await getCollection('issues');
+  return issues.map((issue) => ({
+    params: { slug: issue.id },
+    props: { issue },
+  }));
+}
+
+const { issue } = Astro.props;
+const { volume, period, year, pages, editor, publisher, cover, coverAlt, coverLines, archiveUrl } = issue.data;
+const { Content } = await render(issue); // the Markdown body (anything below the frontmatter), as HTML
+---
+
+<Base
+  title={`${period} ${year}`}
+  description={`The Juice, ${period} ${year} (Volume ${volume}, Issue ${issue.data.issue}). Read the full issue free on EOS Archive.`}
+  image={cover}
+>
+  <p class="meta"><a href="/issues/">Issues</a> / Volume {volume}, Issue {issue.data.issue}</p>
+  <h1>{period} {year}</h1>
+
+  {/* Cover on the left, text on the right (stacked on phones) */}
+  <div class="issue-layout">
+    <a href={archiveUrl}><img class="cover" src={cover} alt={coverAlt} /></a>
+
+    <div class="issue-text">
+      <a class="button" href={archiveUrl}>Read this issue on EOS Archive →</a>
+
+      {coverLines.length > 0 && (
+        <>
+          <h2>On the cover</h2>
+          <ul>{coverLines.map((line) => <li>{line}</li>)}</ul>
+        </>
+      )}
+
+      <Content />
+
+      <h2>Details</h2>
+      <dl class="details">
+        <dt>Issue</dt><dd>Volume {volume}, Issue {issue.data.issue}</dd>
+        <dt>Date</dt><dd>{period} {year}</dd>
+        {pages && <><dt>Pages</dt><dd>{pages}</dd></>}
+        {editor && <><dt>Editor</dt><dd>{editor}</dd></>}
+        {publisher && <><dt>Publisher</dt><dd>{publisher}</dd></>}
+      </dl>
+
+      <section class="callout">
+        <p>{pages ? `All ${pages} pages` : 'Every page'} of this issue {pages ? 'are' : 'is'} scanned and free to read at EOS Archive.</p>
+        <a class="button" href={archiveUrl}>Read the full issue →</a>
+      </section>
+
+      <p><a href="/issues/">← All issues</a></p>
+    </div>
+  </div>
+</Base>

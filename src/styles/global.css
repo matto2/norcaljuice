@@ -1,0 +1,217 @@
+/* The one stylesheet for the whole site. Change the variables to restyle everything. */
+
+:root {
+  --text: #1d1d1f;
+  --muted: #5f6368;
+  --bg: #fdfcf9;
+  --accent: #ff6500;   /* brand orange: links and buttons */
+  --rule: #e3e0d8;
+  --callout-bg: #e8f3f6; /* pale sea-glass */
+  --measure: 38rem;    /* max line length for text, for comfortable reading */
+  --wide: 76rem;       /* max page width, used by images and grids */
+  --gutter: clamp(1rem, 4vw, 2.5rem); /* side padding: 16px on phones, more on desktop */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light dark;
+}
+
+/* Dark mode follows the visitor's device setting */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #ecebe8;
+    --muted: #a3a3a0;
+    --bg: #141517;
+    --accent: #ff6500;
+    --rule: #2e3033;
+    --callout-bg: #1c2a2f;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Header, main and footer use the full wide column */
+.site-header, main, .site-footer {
+  max-width: var(--wide);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ...but text inside them stays narrow so lines are easy to read */
+main > :where(h1, h2, h3, p, ul:not([class]), ol, dl, .callout),
+.site-footer p {
+  max-width: var(--measure);
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+
+  .site-name {
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--accent); /* brand orange */
+    text-decoration: none;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.1rem;
+  }
+}
+
+main {
+  padding-block: 2rem 3rem;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  margin-block: 0 1rem;
+}
+
+h2 { margin-top: 2.5rem; }
+
+p, li { text-wrap: pretty; }
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.15em;
+
+  &:hover { text-decoration-thickness: 2px; }
+}
+
+img { max-width: 100%; height: auto; }
+
+.meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Covers: a soft shadow so they read like printed magazines */
+.cover-grid img, .issue-list img, .cover {
+  display: block;
+  width: 100%;
+  border-radius: 3px;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.18);
+}
+
+/* The big "read it on EOS Archive" button */
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.1rem;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover { filter: brightness(1.1); }
+}
+
+/* A highlighted box that points readers to the archive */
+.callout {
+  margin-block: 2rem;
+  padding: 1.25rem;
+  border-radius: 8px;
+  background: var(--callout-bg);
+
+  h2 { margin-top: 0; }
+  p:first-of-type { margin-top: 0; }
+}
+
+/* Homepage: covers in a grid that fills the width.
+   2 across on phones, all 7 in one row on a wide desktop. */
+.cover-grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(8.5rem, 40vw), 1fr));
+  gap: 2rem 1.25rem;
+
+  a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  /* Same shape for every cover so the captions line up */
+  img { aspect-ratio: 3 / 4; object-fit: cover; }
+  span { display: block; margin-top: 0.5rem; }
+}
+
+/* Issues page: one card per issue (small cover + details).
+   One column on phones, 2–3 columns on desktop. */
+.issue-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr));
+  gap: 0 2.5rem;
+
+  li {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: 1rem;
+    align-items: start;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  h2 { margin: 0; font-size: 1.25rem; }
+  p { margin: 0.25rem 0 0; }
+}
+
+/* Issue page: cover on top on phones; cover left + text right on desktop */
+.issue-layout {
+  display: grid;
+  gap: 1.5rem 3rem;
+
+  @media (min-width: 50rem) {
+    grid-template-columns: minmax(18rem, 30rem) minmax(0, var(--measure));
+    align-items: start;
+  }
+
+  .cover { max-width: 30rem; }
+  .issue-text > :first-child { margin-top: 0; }
+}
+
+/* Issue page: label / value pairs */
+.details {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+
+  dt { color: var(--muted); }
+  dd { margin: 0; }
+}
+
+.nav-archive { font-weight: 700; }
+
+.site-footer {
+  padding-block: 1.5rem 2.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.9rem;
+
+  a { color: inherit; }
+}

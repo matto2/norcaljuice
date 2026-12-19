@@ -1,0 +1,37 @@
+---
+// Issues list → built to /issues/index.html
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const archiveUrl = 'https://www.archive.surf/magazines/the-juice';
+
+// Load every issue file, oldest first (volume, then issue number).
+const issues = (await getCollection('issues')).sort(
+  (a, b) => a.data.volume - b.data.volume || a.data.issue - b.data.issue,
+);
+---
+
+<Base title="Issues" description="Covers and details for issues of The Juice, 1994–2000, with links to read each one on EOS Archive.">
+  <h1>Issues</h1>
+
+  <p class="callout">
+    Want to read them? Every issue here is scanned and free to read
+    at <a href={archiveUrl}>EOS Archive</a>.
+  </p>
+
+  <ul class="issue-list">
+    {issues.map((issue) => (
+      <li>
+        <a href={`/issues/${issue.id}/`}>
+          <img src={issue.data.cover} alt={issue.data.coverAlt} loading="lazy" />
+        </a>
+        <div>
+          <h2><a href={`/issues/${issue.id}/`}>{issue.data.period} {issue.data.year}</a></h2>
+          <p class="meta">Volume {issue.data.volume}, Issue {issue.data.issue}</p>
+          {issue.data.coverLines.length > 0 && <p>{issue.data.coverLines.join(' · ')}</p>}
+          <p><a href={issue.data.archiveUrl}>Read it on EOS Archive →</a></p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</Base>

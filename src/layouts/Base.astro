@@ -1,0 +1,75 @@
+---
+// Base layout: every page wraps its content in this.
+// Usage in a page:  <Base title="Page title" description="One sentence." image="/images/...jpg">...</Base>
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string; // share image for Open Graph, a path inside public/
+}
+
+const siteName = 'The Juice';
+// Where every issue can be read in full. Used in the nav and footer.
+const archiveUrl = 'https://www.archive.surf/magazines/the-juice';
+
+const {
+  title = siteName,
+  description = "The Juice: Northern California's surf magazine, Santa Cruz, 1994–2000. Read the issues on EOS Archive.",
+  image = '/images/issues/february-1994.jpg',
+} = Astro.props;
+
+// Page title shown in the browser tab, e.g. "Issue 1 · The Juice".
+// The homepage (no title passed) gets the full tagline instead.
+const fullTitle = title === siteName
+  ? `${siteName} · Northern California's Surf Magazine`
+  : `${title} · ${siteName}`;
+// Full URLs, built from `site` in astro.config.mjs.
+const pageUrl = new URL(Astro.url.pathname, Astro.site);
+const imageUrl = new URL(image, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={pageUrl} />
+
+    {/* Open Graph: how links to this page look when shared */}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={imageUrl} />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-name" href="/">{siteName}</a>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/issues/">Issues</a>
+        {/* full path to the file, so it also works in `npm start` (the dev server won't find index.html for a folder in public/) */}
+        <a href="/archive/2002/index.html">Old Site (2002)</a>
+        <a class="nav-archive" href={archiveUrl}>Read on EOS Archive ↗</a>
+      </nav>
+    </header>
+
+    <main>
+      <slot /> {/* the page's own content goes here */}
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Every issue of <em>The Juice</em> is scanned and free to read
+        at <a href={archiveUrl}>EOS Archive</a>, a digital collection of surf magazines,
+        films and posters.
+      </p>
+      <p>The Juice · Santa Cruz, California · 1994–2000</p>
+    </footer>
+  </body>
+</html>
