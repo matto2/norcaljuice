@@ -1,0 +1,8 @@
+# Dependencies
+node_modules/
+
+# Eleventy build output (Netlify builds this)
+_site/
+
+# macOS
+.DS_Store
