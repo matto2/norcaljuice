@@ -21,7 +21,7 @@ const { Content } = await render(issue); // the Markdown body (anything below th
 
 <Base
   title={`${period} ${year}`}
-  description={`The Juice, ${period} ${year} (Volume ${volume}, Issue ${issue.data.issue}). Read the full issue free on EOS Archive.`}
+  description={`The Juice, ${period} ${year} (Volume ${volume}, Issue ${issue.data.issue}).`}
   image={cover}
 >
   <p class="meta"><a href="/issues/">Issues</a> / Volume {volume}, Issue {issue.data.issue}</p>
@@ -29,10 +29,10 @@ const { Content } = await render(issue); // the Markdown body (anything below th
 
   {/* Cover on the left, text on the right (stacked on phones) */}
   <div class="issue-layout">
-    <a href={archiveUrl}><img class="cover" src={cover} alt={coverAlt} /></a>
+    <img class="cover" src={cover} alt={coverAlt} />
 
     <div class="issue-text">
-      <a class="button" href={archiveUrl}>Read this issue on EOS Archive →</a>
+      <a class="button" href={archiveUrl}>Read the magazine →</a>
 
       {coverLines.length > 0 && (
         <>
@@ -52,10 +52,6 @@ const { Content } = await render(issue); // the Markdown body (anything below th
         {publisher && <><dt>Publisher</dt><dd>{publisher}</dd></>}
       </dl>
 
-      <section class="callout">
-        <p>{pages ? `All ${pages} pages` : 'Every page'} of this issue {pages ? 'are' : 'is'} scanned and free to read at EOS Archive.</p>
-        <a class="button" href={archiveUrl}>Read the full issue →</a>
-      </section>
 
       <p><a href="/issues/">← All issues</a></p>
     </div>

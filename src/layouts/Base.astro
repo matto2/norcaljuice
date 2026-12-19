@@ -10,12 +10,10 @@ interface Props {
 }
 
 const siteName = 'The Juice';
-// Where every issue can be read in full. Used in the nav and footer.
-const archiveUrl = 'https://www.archive.surf/magazines/the-juice';
 
 const {
   title = siteName,
-  description = "The Juice: Northern California's surf magazine, Santa Cruz, 1994–2000. Read the issues on EOS Archive.",
+  description = "The Juice: Northern California's surf magazine, Santa Cruz, 1994–2000.",
   image = '/images/issues/february-1994.jpg',
 } = Astro.props;
 
@@ -57,7 +55,6 @@ const imageUrl = new URL(image, Astro.site);
         <a href="/issues/">Issues</a>
         {/* full path to the file, so it also works in `npm start` (the dev server won't find index.html for a folder in public/) */}
         <a href="/archive/2002/index.html">Old Site (2002)</a>
-        <a class="nav-archive" href={archiveUrl}>Read on EOS Archive ↗</a>
       </nav>
     </header>
 
@@ -75,11 +72,6 @@ const imageUrl = new URL(image, Astro.site);
     </main>
 
     <footer class="site-footer">
-      <p>
-        Issues of <em>The Juice</em> are scanned and free to read
-        at <a href={archiveUrl}>EOS Archive</a>, a digital collection of surf magazines,
-        films and posters.
-      </p>
       <p>The Juice · Santa Cruz, California · 1994–2000</p>
       <p>Contact: <a href="mailto:matt@mattoleary.design">matt@mattoleary.design</a></p>
     </footer>

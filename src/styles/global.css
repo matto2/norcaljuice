@@ -6,7 +6,7 @@
   --bg: #fdfcf9;
   --accent: #ff6500;   /* brand orange: links and buttons */
   --rule: #e3e0d8;
-  --callout-bg: #e8f3f6; /* pale sea-glass */
+  --callout-bg: #e8f3f6; /* pale sea-glass: work-in-progress note */
   --measure: 38rem;    /* max line length for text, for comfortable reading */
   --wide: 76rem;       /* max page width, used by images and grids */
   --gutter: clamp(1rem, 4vw, 2.5rem); /* side padding: 16px on phones, more on desktop */
@@ -46,7 +46,7 @@ body {
 }
 
 /* ...but text inside them stays narrow so lines are easy to read */
-main > :where(h1, h2, h3, p, ul:not([class]), ol, dl, .callout),
+main > :where(h1, h2, h3, p, ul:not([class]), ol, dl),
 .site-footer p {
   max-width: var(--measure);
 }
@@ -114,7 +114,7 @@ img { max-width: 100%; height: auto; }
   box-shadow: 0 2px 12px rgb(0 0 0 / 0.18);
 }
 
-/* The big "read it on EOS Archive" button */
+/* The big "read the magazine" button */
 .button {
   display: inline-block;
   padding: 0.7rem 1.1rem;
@@ -125,17 +125,6 @@ img { max-width: 100%; height: auto; }
   text-decoration: none;
 
   &:hover { filter: brightness(1.1); }
-}
-
-/* A highlighted box that points readers to the archive */
-.callout {
-  margin-block: 2rem;
-  padding: 1.25rem;
-  border-radius: 8px;
-  background: var(--callout-bg);
-
-  h2 { margin-top: 0; }
-  p:first-of-type { margin-top: 0; }
 }
 
 /* Homepage: covers in a grid that fills the width.
@@ -204,8 +193,6 @@ img { max-width: 100%; height: auto; }
   dt { color: var(--muted); }
   dd { margin: 0; }
 }
-
-.nav-archive { font-weight: 700; }
 
 .site-footer {
   padding-block: 1.5rem 2.5rem;
