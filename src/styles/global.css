@@ -7,6 +7,7 @@
   --accent: #ff6500;   /* brand orange: links and buttons */
   --rule: #e3e0d8;
   --callout-bg: #e8f3f6; /* pale sea-glass: work-in-progress note */
+  --tint: #fff1e6;       /* pale orange: footer note about the other Juice */
   --measure: 38rem;    /* max line length for text, for comfortable reading */
   --wide: 76rem;       /* max page width, used by images and grids */
   --gutter: clamp(1rem, 4vw, 2.5rem); /* side padding: 16px on phones, more on desktop */
@@ -23,6 +24,7 @@
     --accent: #ff6500;
     --rule: #2e3033;
     --callout-bg: #1c2a2f;
+    --tint: #2a1d14;
   }
 }
 
@@ -201,6 +203,14 @@ img { max-width: 100%; height: auto; }
   font-size: 0.9rem;
 
   a { color: inherit; }
+
+  /* Tinted box for the note about the other Juice */
+  .other-juice {
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    background: var(--tint);
+    color: var(--text);
+  }
 }
 
 /* TEMPORARY work-in-progress notice under the header (see Base.astro). Delete with it. */
