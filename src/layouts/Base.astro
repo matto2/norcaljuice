@@ -49,7 +49,7 @@ const imageUrl = new URL(image, Astro.site);
   </head>
   <body>
     <header class="site-header">
-      <a class="site-name" href="/">{siteName}</a>
+      <a class="site-name" href="/"><em>{siteName}</em></a>
       <nav>
         <a href="/">Home</a>
         <a href="/issues/">Issues</a>
@@ -72,7 +72,7 @@ const imageUrl = new URL(image, Astro.site);
     </main>
 
     <footer class="site-footer">
-      <p>The Juice · Santa Cruz, California · 1994–2000</p>
+      <p><em>The Juice</em> · Santa Cruz, California · 1994–2000</p>
       <p>Contact: <a href="mailto:matt@mattoleary.design">matt@mattoleary.design</a></p>
     </footer>
   </body>
