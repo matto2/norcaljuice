@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- The Juice favicon: a reversed "J" in brand orange, slanted like the magazine logo -->
+  <!-- The Juice favicon: a white "J" reversed out of brand orange, slanted like the magazine logo -->
   <rect width="64" height="64" rx="14" fill="#ff6500"/>
-  <g transform="skewX(-12) translate(7 0)">
-    <!-- tall stem on the left, short hook curling right at the bottom -->
-    <path d="M23 9 V38 Q23 53 35 53 Q45 53 47 44"
+  <g transform="skewX(-12) translate(9 0)">
+    <!-- stem on the right, hook curling left at the bottom -->
+    <path d="M40 9 V38 Q40 53 28 53 Q18 53 15 43"
           fill="none" stroke="#fff" stroke-width="12" stroke-linecap="butt" stroke-linejoin="round"/>
   </g>
 </svg>
