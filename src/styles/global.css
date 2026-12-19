@@ -216,8 +216,8 @@ img { max-width: 100%; height: auto; }
   a { color: inherit; }
 }
 
-/* TEMPORARY scanning notice under the header (see Base.astro). Delete with it. */
-.scan-note {
+/* TEMPORARY work-in-progress notice under the header (see Base.astro). Delete with it. */
+.wip-note {
   max-width: var(--wide);
   margin: 1rem auto 0;
   padding-inline: var(--gutter);
