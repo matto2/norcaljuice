@@ -2,3 +2,7 @@
 [build]
   command = "npm run build"
   publish = "dist"
+
+[build.environment]
+  # Astro 7 needs Node 22.23.4 or newer. Without this, Netlify used an old default (Node 16).
+  NODE_VERSION = "24"
