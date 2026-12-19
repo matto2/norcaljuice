@@ -61,13 +61,22 @@ const imageUrl = new URL(image, Astro.site);
       </nav>
     </header>
 
+    {/* TEMPORARY scanning notice, shown on every page. To take it down, delete this block
+        (and the .scan-note rules at the bottom of global.css). */}
+    <div class="scan-note">
+      <p>
+        <strong>Scanning in progress.</strong> We're scanning every issue of <em>The Juice</em>,
+        and they'll all be on this site soon. Keep checking back!
+      </p>
+    </div>
+
     <main>
       <slot /> {/* the page's own content goes here */}
     </main>
 
     <footer class="site-footer">
       <p>
-        Every issue of <em>The Juice</em> is scanned and free to read
+        Issues of <em>The Juice</em> are scanned and free to read
         at <a href={archiveUrl}>EOS Archive</a>, a digital collection of surf magazines,
         films and posters.
       </p>

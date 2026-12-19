@@ -215,3 +215,20 @@ img { max-width: 100%; height: auto; }
 
   a { color: inherit; }
 }
+
+/* TEMPORARY scanning notice under the header (see Base.astro). Delete with it. */
+.scan-note {
+  max-width: var(--wide);
+  margin: 1rem auto 0;
+  padding-inline: var(--gutter);
+
+  p {
+    max-width: none;
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border-left: 4px solid var(--accent);
+    border-radius: 4px;
+    background: var(--callout-bg);
+    font-size: 1rem;
+  }
+}
